@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.UserController"
+      spacing="20"
+      prefHeight="600"
+      minHeight="0"
+      styleClass="users-container">
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+
+    <!-- Header Section with Search and Add Button -->
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="users-header">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Search Bar -->
+        <HBox alignment="CENTER_LEFT" spacing="10" HBox.hgrow="ALWAYS" styleClass="search-container">
+            <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#94A3B8" styleClass="search-icon"/>
+            <TextField fx:id="searchField"
+                       promptText="Rechercher par nom, prénom, nom d'utilisateur..."
+                       styleClass="search-field"
+                       HBox.hgrow="ALWAYS">
+                <font><Font size="13"/></font>
+            </TextField>
+        </HBox>
+
+        <!-- Validate Recovery Code Button -->
+        <Button fx:id="validateRecoveryButton" onAction="#handleValidateRecoveryCode" styleClass="btn-secondary">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2s-shield-key" iconSize="18" iconColor="#FFFFFF"/>
+                    <Label text="Valider Code Récupération" styleClass="btn-text">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+
+        <!-- Add Button -->
+        <Button fx:id="addButton" onAction="#handleAddUser" styleClass="btn-primary">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2p-plus-circle" iconSize="18" iconColor="#FFFFFF"/>
+                    <Label text="Ajouter Utilisateur" styleClass="btn-text">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <!-- Stats Cards -->
+    <HBox spacing="15" styleClass="stats-section">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Total Users Card -->
+        <VBox styleClass="stat-card user-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-blue">
+                    <FontIcon iconLiteral="mdi2a-account-group" iconSize="24" iconColor="#0077B6"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Total Utilisateurs" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Active Users Card -->
+        <VBox styleClass="stat-card user-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-green">
+                    <FontIcon iconLiteral="mdi2c-check-circle" iconSize="24" iconColor="#00A896"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Utilisateurs Actifs" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="activeUsersLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Admins Card -->
+        <VBox styleClass="stat-card user-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-purple">
+                    <FontIcon iconLiteral="mdi2s-shield-account" iconSize="24" iconColor="#6366F1"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Administrateurs" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="adminsLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Sellers Card -->
+        <VBox styleClass="stat-card user-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-orange">
+                    <FontIcon iconLiteral="mdi2c-cash-register" iconSize="24" iconColor="#F77F00"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Vendeurs" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="sellersLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Table Section -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="table-container">
+        <TableView fx:id="usersTable" VBox.vgrow="ALWAYS" styleClass="users-table">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <!-- Username Column -->
+                <TableColumn fx:id="usernameColumn" text="Nom d'utilisateur" minWidth="120" prefWidth="150"/>
+
+                <!-- FirstName Column -->
+                <TableColumn fx:id="firstNameColumn" text="Prénom" minWidth="100" prefWidth="130"/>
+
+                <!-- LastName Column -->
+                <TableColumn fx:id="lastNameColumn" text="Nom" minWidth="100" prefWidth="130"/>
+
+                <!-- Role Column -->
+                <TableColumn fx:id="roleColumn" text="Rôle" minWidth="100" prefWidth="120"/>
+
+                <!-- Phone Column -->
+                <TableColumn fx:id="phoneColumn" text="Téléphone" minWidth="100" prefWidth="120"/>
+
+                <!-- Status Column -->
+                <TableColumn fx:id="statusColumn" text="État" minWidth="80" prefWidth="100"/>
+
+                <!-- Created At Column -->
+                <TableColumn fx:id="createdAtColumn" text="Créé le" minWidth="110" prefWidth="130"/>
+
+                <!-- Actions Column -->
+                <TableColumn fx:id="actionsColumn" text="Actions" minWidth="120" prefWidth="150" sortable="false"/>
+            </columns>
+
+            <!-- Placeholder when table is empty -->
+            <placeholder>
+                <VBox alignment="CENTER" spacing="15" styleClass="empty-placeholder">
+                    <FontIcon iconLiteral="mdi2a-account-group" iconSize="60" iconColor="#CBD5E1"/>
+                    <Label text="Aucun utilisateur trouvé" styleClass="empty-text">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label text="Cliquez sur 'Ajouter Utilisateur' pour commencer" styleClass="empty-subtext">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <!-- Pagination -->
+        <HBox fx:id="paginationBox" alignment="CENTER" spacing="8" styleClass="pagination-container">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- Previous Button -->
+            <Button fx:id="prevButton" styleClass="pagination-arrow" onAction="#handlePreviousPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-left" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+
+            <!-- Page Buttons Container -->
+            <HBox fx:id="pageButtonsContainer" spacing="5" alignment="CENTER"/>
+
+            <!-- Next Button -->
+            <Button fx:id="nextButton" styleClass="pagination-arrow" onAction="#handleNextPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-right" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- Table Footer with Stats -->
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="table-footer">
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+
+            <!-- Statistics Labels -->
+            <Label fx:id="totalLabel" text="Total: 0 utilisateurs" styleClass="table-stats">
+                <font><Font name="System Bold" size="12"/></font>
+            </Label>
+
+            <Label fx:id="filteredLabel" text="Affichés: 0" styleClass="table-stats">
+                <font><Font size="11"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="statusLabel" text="Chargement..." styleClass="table-status">
+                <font><Font size="11"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+</VBox>

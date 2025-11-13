@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane styleClass="root" stylesheets="@../css/auth.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="oussama.pararx.controllers.authController">
+    <!-- Split Screen Container -->
+    <HBox AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <!-- LEFT PANEL - Blue -->
+        <VBox alignment="CENTER" prefWidth="420" spacing="26" styleClass="left-panel">
+            <!-- Logo -->
+            <ImageView fx:id="logoImage" cache="true" fitHeight="346.0" fitWidth="403.0" preserveRatio="true" smooth="true" styleClass="image-view">
+                <image>
+                    <javafx.scene.image.Image url="@../images/paraRxLogo.png" />
+                </image>
+            </ImageView>
+
+            <Label fx:id="sloganLabel" styleClass="slogan-text" text="Simplifiez la gestion, renforcez le soin." wrapText="true" maxWidth="340" alignment="CENTER">
+                <font>
+                    <Font size="28" />
+                </font>
+            </Label>
+        </VBox>
+
+        <!-- RIGHT PANEL - White -->
+        <VBox alignment="CENTER" spacing="35" styleClass="right-panel" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="60" left="70" right="70" top="60" />
+            </padding>
+            <!-- Top Section -->
+            <VBox alignment="CENTER" spacing="25">
+                <Label fx:id="smallLogo" styleClass="small-logo">
+                    <graphic>
+                        <ImageView fx:id="userIcon" cache="true" fitHeight="70" fitWidth="70" pickOnBounds="true" preserveRatio="true" smooth="true">
+                            <image>
+                                <javafx.scene.image.Image url="@../images/users.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Label>
+
+                <!-- Title -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Label styleClass="title" text="Bienvenue ! ">
+                        <font>
+                            <Font name="System Bold" size="28" />
+                        </font>
+                    </Label>
+                    <Label fx:id="subtitleLabel" styleClass="subtitle" text="Connectez-vous pour continuer">
+                        <font>
+                            <Font size="14" />
+                        </font>
+                    </Label>
+                </VBox>
+            </VBox>
+            <!-- FormSection -->
+            <VBox maxWidth="350" spacing="10">
+                <!-- Email Field -->
+                <VBox spacing="10">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <FontIcon iconLiteral="mdi2a-account" iconSize="24" iconColor="#00A896" styleClass="field-icon"/>
+                        <Label styleClass="label" text="Nom d'utilisateur :">
+                            <font>
+                                <Font size="13" />
+                            </font>
+                        </Label>
+                    </HBox>
+                    <VBox spacing="10">
+                        <TextField fx:id="usernameField" promptText="utilisateur" styleClass="input-field">
+                            <font>
+                                <Font size="12" />
+                            </font>
+                        </TextField>
+                        <Separator styleClass="separator" />
+                    </VBox>
+                </VBox>
+                <!-- Password Field -->
+                <VBox spacing="10">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <FontIcon iconLiteral="mdi2l-lock" iconSize="24" iconColor="#00A896" styleClass="field-icon"/>
+                        <Label styleClass="label" text="Mot de passe :">
+                            <font>
+                                <Font size="13" />
+                            </font>
+                        </Label>
+                    </HBox>
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <StackPane HBox.hgrow="ALWAYS">
+                                <PasswordField fx:id="passwordField" maxWidth="Infinity" promptText="****************" styleClass="input-field">
+                                    <font>
+                                        <Font size="14" />
+                                    </font>
+                                </PasswordField>
+                                <TextField fx:id="passwordTextField" managed="false" maxWidth="Infinity" promptText="****************" styleClass="input-field" visible="false">
+                                    <font>
+                                        <Font size="14" />
+                                    </font>
+                                </TextField>
+                            </StackPane>
+                            <Button fx:id="togglePasswordButton" onAction="#handleTogglePassword" styleClass="toggle-password-btn">
+                                <graphic>
+                                    <FontIcon iconLiteral="mdi2e-eye" iconSize="20" iconColor="#6B7280"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                        <Separator styleClass="separator" />
+                    </VBox>
+                </VBox>
+                <!-- Forgot Password -->
+                <HBox alignment="CENTER_RIGHT" spacing="0">
+                    <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPassword" styleClass="forgot-link" text="mot de passe oublié ?">
+                        <font>
+                            <Font size="14" />
+                        </font>
+                    </Hyperlink>
+                </HBox>
+
+                <!-- Loading Indicator -->
+                <StackPane>
+                    <ProgressIndicator fx:id="loadingIndicator" prefHeight="30" prefWidth="30" visible="false" />
+                </StackPane>
+                <!-- Login Button -->
+                <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin" styleClass="login-btn" text="Se connecter">
+                    <font>
+                        <Font name="System Bold" size="15" />
+                    </font>
+                </Button>
+                <!-- Status Label -->
+                <Label fx:id="statusLabel" alignment="CENTER" styleClass="status" wrapText="true" />
+                <!-- Remember Me Checkbox (hidden but required by controller) -->
+                <CheckBox fx:id="rememberMeCheckBox" managed="false" visible="false" />
+            </VBox>
+        </VBox>
+    </HBox>
+    <!-- Footer - Bottom Right -->
+    <VBox alignment="CENTER_RIGHT" spacing="3" styleClass="footer" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="25">
+        <Label fx:id="timeLabel" styleClass="time" text="12:00:00">
+            <font>
+                <Font size="14" />
+            </font>
+        </Label>
+        <Label fx:id="versionLabel" styleClass="version" text="Version 1.0.0">
+            <font>
+                <Font size="14" />
+            </font>
+        </Label>
+    </VBox>
+    <!-- Copyright - Bottom Center -->
+    <HBox alignment="CENTER" styleClass="footer" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <Label styleClass="copyright" text="ParaRx © 2025 Powered By OTechSolution">
+            <font>
+                <Font size="12" />
+            </font>
+        </Label>
+    </HBox>
+</AnchorPane>

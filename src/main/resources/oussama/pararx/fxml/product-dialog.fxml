@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="20"
+      styleClass="dialog-container"
+      prefWidth="700"
+      prefHeight="650"
+      maxHeight="650">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="dialog-header">
+        <StackPane styleClass="dialog-icon-container">
+            <FontIcon fx:id="dialogIcon" iconLiteral="mdi2p-package-variant" iconSize="28" iconColor="#00A896"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="dialogTitle" text="Nouveau Produit" styleClass="dialog-title">
+                <font><Font name="System Bold" size="20"/></font>
+            </Label>
+            <Label fx:id="dialogSubtitle" text="Remplissez les informations ci-dessous" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- ScrollPane pour la responsivité -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" styleClass="dialog-scroll">
+        <content>
+            <!-- Form dans ScrollPane -->
+            <VBox spacing="18" styleClass="dialog-form">
+        <!-- GridPane pour 2 inputs par ligne -->
+        <GridPane hgap="20" vgap="18">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120" prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="120" prefWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Ligne 1: Code-barres + Nom -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="2">
+                <Label text="Code-barres *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="codeBarreField"
+                           promptText="Ex: 3760123456789"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                </TextField>
+            </VBox>
+
+            <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.columnSpan="2">
+                <Label text="Désignation *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="nameField"
+                           promptText="Ex: Doliprane 1000mg"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                </TextField>
+            </VBox>
+
+            <!-- Ligne 2: Description (span full width) -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="4">
+                <Label text="Description (optionnel)" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextArea fx:id="descriptionField"
+                          promptText="Description du produit..."
+                          styleClass="dialog-field"
+                          prefRowCount="2"
+                          wrapText="true">
+                    <font><Font size="13"/></font>
+                </TextArea>
+            </VBox>
+
+            <!-- Ligne 3: Segment + Fournisseur -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                <Label text="Segment *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <ComboBox fx:id="segmentComboBox"
+                          promptText="Sélectionner un segment"
+                          styleClass="dialog-field"
+                          maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                <Label text="Fournisseur *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <ComboBox fx:id="supplierComboBox"
+                          promptText="Sélectionner un fournisseur"
+                          styleClass="dialog-field"
+                          maxWidth="Infinity"/>
+            </VBox>
+
+            <!-- Ligne 4: Prix d'achat + Prix de vente -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                <Label text="Prix d'achat (DH) *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="purchasePriceField"
+                           promptText="Ex: 12.50"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                    <tooltip>
+                        <Tooltip text="Prix d'achat hors taxe payé au fournisseur"/>
+                    </tooltip>
+                </TextField>
+            </VBox>
+
+            <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                <Label text="Prix Vente HT (DH) *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="sellingPriceField"
+                           promptText="Ex: 18.75"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                    <tooltip>
+                        <Tooltip text="Prix de vente hors taxe (avant TVA)"/>
+                    </tooltip>
+                </TextField>
+            </VBox>
+
+            <!-- Ligne 5: TVA + Stock minimum -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                <Label text="TVA (%) *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="vatRateField"
+                           text="20.0"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                </TextField>
+            </VBox>
+
+            <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                <Label text="Stock minimum *" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <TextField fx:id="minStockLevelField"
+                           text="10"
+                           styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                </TextField>
+            </VBox>
+
+            <!-- Ligne 6: État + CheckBox -->
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.columnSpan="2">
+                <Label text="État" styleClass="field-label">
+                    <font><Font name="System Bold" size="13"/></font>
+                </Label>
+                <CheckBox fx:id="activeCheckBox" text="Produit actif" selected="true" styleClass="dialog-field">
+                    <font><Font size="13"/></font>
+                </CheckBox>
+            </VBox>
+        </GridPane>
+
+        <!-- Section Calculs automatiques -->
+        <VBox spacing="12">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <FontIcon iconLiteral="mdi2c-calculator" iconSize="18" iconColor="#00A896"/>
+                <Label text="Calculs automatiques" styleClass="field-label">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+            </HBox>
+            <HBox spacing="20" style="-fx-background-color: #f8fafc; -fx-padding: 15; -fx-background-radius: 8;">
+                <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="Marge Brute" styleClass="field-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="marginLabel" text="0.00 DH" style="-fx-font-size: 14px; -fx-text-fill: #16a34a;">
+                        <font><Font name="System Bold" size="14"/></font>
+                        <tooltip>
+                            <Tooltip text="Marge = Prix Vente HT - Prix Achat HT"/>
+                        </tooltip>
+                    </Label>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="Marge %" styleClass="field-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="marginPercentageLabel" text="0.0%" style="-fx-font-size: 14px; -fx-text-fill: #16a34a;">
+                        <font><Font name="System Bold" size="14"/></font>
+                        <tooltip>
+                            <Tooltip text="Marge % = (Marge / Prix Achat) × 100"/>
+                        </tooltip>
+                    </Label>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="PPV (TTC)" styleClass="field-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="priceWithVatLabel" text="0.00 DH" style="-fx-font-size: 14px; -fx-text-fill: #2563EB;">
+                        <font><Font name="System Bold" size="14"/></font>
+                        <tooltip>
+                            <Tooltip text="Prix Public de Vente = Prix Vente HT × (1 + TVA/100)"/>
+                        </tooltip>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+    <!-- Error Message -->
+    <HBox fx:id="errorContainer" spacing="10" alignment="CENTER_LEFT" styleClass="error-container" managed="false" visible="false">
+        <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="18" iconColor="#D62828"/>
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" HBox.hgrow="ALWAYS">
+            <font><Font size="12"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Buttons - Toujours visibles en bas -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" styleClass="btn-cancel" cancelButton="true">
+            <font><Font size="13"/></font>
+        </Button>
+        <Button fx:id="saveButton" styleClass="btn-save" defaultButton="true">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label text="Enregistrer" styleClass="btn-text">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="oussama.pararx.controllers.PosController"
+            styleClass="pos-container"
+            stylesheets="@../css/pos-styles.css">
+
+    <!-- TOP: Header Bar -->
+    <top>
+        <HBox styleClass="pos-header" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Logo et titre -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="pos-logo-container" alignment="CENTER">
+                    <padding>
+                        <Insets top="8" right="12" bottom="8" left="12"/>
+                    </padding>
+                    <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                        <image >
+                            <Image url="@../images/paraRxLogo.png"/>
+                        </image>
+                    </ImageView>
+                </VBox>
+                <VBox>
+                    <Label text="ParaRx POS" styleClass="pos-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Système de Point de Vente" styleClass="pos-subtitle">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Informations vendeur et session -->
+            <VBox alignment="CENTER_RIGHT" spacing="4">
+                <Label fx:id="sellerNameLabel" text="Vendeur: Admin" styleClass="pos-seller-name">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+                <Label fx:id="sessionTimeLabel" text="Session: 09:30" styleClass="pos-session-time">
+                    <font><Font size="12"/></font>
+                </Label>
+            </VBox>
+
+            <!-- Actions rapides -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="pos-logout-icon-btn">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2e-exit-to-app" iconSize="20" iconColor="#FFFFFF"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Main POS Interface -->
+    <center>
+        <HBox spacing="20">
+            <padding>
+                <Insets top="0" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- LEFT: Product Grid and Search -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS">
+                <!-- Search Bar -->
+                <VBox styleClass="pos-search-section">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <!-- Search Input -->
+                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="pos-search-container">
+                        <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#94A3B8" styleClass="search-icon"/>
+                        <TextField fx:id="productSearchField"
+                                   promptText="Rechercher un produit par nom, code-barres..."
+                                   styleClass="pos-search-field"
+                                   HBox.hgrow="ALWAYS"
+                                   onKeyReleased="#handleProductSearch">
+                            <font><Font size="14"/></font>
+                        </TextField>
+                    </HBox>
+
+                    <!-- Quick Categories -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 15 0 0 0">
+                        <Label text="Catégories:" styleClass="pos-category-label">
+                            <font><Font name="System Bold" size="12"/></font>
+                        </Label>
+                        <ScrollPane fx:id="categoriesScrollPane" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                                   fitToHeight="true" styleClass="pos-categories-scroll">
+                            <HBox fx:id="categoriesContainer" spacing="8" alignment="CENTER_LEFT"/>
+                        </ScrollPane>
+                    </HBox>
+                </VBox>
+
+                <!-- Product Grid -->
+                <ScrollPane fx:id="productsScrollPane" VBox.vgrow="ALWAYS"
+                           styleClass="pos-products-scroll" fitToWidth="true">
+                    <GridPane fx:id="productsGrid" styleClass="pos-products-grid"
+                             hgap="15" vgap="15">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                    </GridPane>
+                </ScrollPane>
+            </VBox>
+
+            <!-- RIGHT: Cart and Checkout -->
+            <VBox spacing="15" prefWidth="400" minWidth="400" maxWidth="400">
+                <!-- Cart Header -->
+                <VBox styleClass="pos-cart-header">
+                    <padding>
+                        <Insets top="20" right="20" bottom="15" left="20"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <FontIcon iconLiteral="mdi2c-cart" iconSize="24" iconColor="#00A896"/>
+                        <Label text="Panier" styleClass="pos-cart-title">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="cartItemCountLabel" text="0 articles" styleClass="pos-cart-count">
+                            <font><Font size="12"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+
+                <!-- Cart Items -->
+                <ScrollPane fx:id="cartScrollPane" VBox.vgrow="ALWAYS"
+                           styleClass="pos-cart-scroll" fitToWidth="true">
+                    <VBox fx:id="cartItemsContainer" spacing="8" styleClass="pos-cart-items">
+                        <padding>
+                            <Insets top="10" right="20" bottom="10" left="20"/>
+                        </padding>
+
+                        <!-- Empty Cart Placeholder -->
+                        <VBox fx:id="emptyCartPlaceholder" alignment="CENTER" spacing="15"
+                              styleClass="pos-empty-cart" visible="true">
+                            <padding>
+                                <Insets top="40" right="20" bottom="40" left="20"/>
+                            </padding>
+                            <FontIcon iconLiteral="mdi2c-cart-outline" iconSize="60" iconColor="#CBD5E1"/>
+                            <Label text="Panier vide" styleClass="pos-empty-text">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                            <Label text="Ajoutez des produits pour commencer" styleClass="pos-empty-subtext">
+                                <font><Font size="12"/></font>
+                            </Label>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Cart Summary -->
+                <VBox styleClass="pos-cart-summary" spacing="10">
+                    <padding>
+                        <Insets top="20" right="20" bottom="15" left="20"/>
+                    </padding>
+
+                    <!-- Subtotal -->
+                    <HBox alignment="CENTER">
+                        <Label text="Sous-total:" styleClass="pos-summary-label">
+                            <font><Font name="System Bold" size="14"/></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="subtotalLabel" text="0.00 DH" styleClass="pos-summary-value">
+                            <font><Font name="System Bold" size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Tax -->
+                    <HBox alignment="CENTER">
+                        <Label text="TVA (%):" styleClass="pos-summary-label">
+                            <font><Font size="12"/></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="taxLabel" text="0.00 DH" styleClass="pos-summary-value">
+                            <font><Font size="12"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Discount -->
+                    <HBox fx:id="discountRow" alignment="CENTER" visible="false">
+                        <Label text="Remise:" styleClass="pos-summary-label-discount">
+                            <font><Font size="12"/></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="discountLabel" text="- 0.00 DH" styleClass="pos-summary-value-discount">
+                            <font><Font size="12"/></font>
+                        </Label>
+                    </HBox>
+
+                    <Separator styleClass="pos-separator"/>
+
+                    <!-- Total -->
+                    <HBox alignment="CENTER">
+                        <Label text="TOTAL:" styleClass="pos-total-label">
+                            <font><Font name="System Bold" size="16"/></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="totalLabel" text="0.00 DH" styleClass="pos-total-value">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+
+                <!-- Cart Actions -->
+                <VBox spacing="12" styleClass="pos-cart-actions">
+                    <padding>
+                        <Insets top="0" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <!-- Discount Button -->
+                    <Button fx:id="discountButton" onAction="#handleApplyDiscount"
+                           styleClass="pos-discount-btn" prefWidth="360" disable="true">
+                        <graphic>
+                            <HBox spacing="10" alignment="CENTER">
+                                <FontIcon iconLiteral="mdi2p-percent" iconSize="18" iconColor="#F77F00"/>
+                                <Label text="Appliquer Remise" styleClass="pos-btn-text">
+                                    <font><Font name="System Bold" size="13"/></font>
+                                </Label>
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- Clear Cart -->
+                    <Button fx:id="clearCartButton" onAction="#handleClearCart"
+                           styleClass="pos-clear-btn" prefWidth="360" disable="true">
+                        <graphic>
+                            <HBox spacing="10" alignment="CENTER">
+                                <FontIcon iconLiteral="mdi2d-delete" iconSize="18" iconColor="#D62828"/>
+                                <Label text="Vider Panier" styleClass="pos-btn-text">
+                                    <font><Font name="System Bold" size="13"/></font>
+                                </Label>
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <!-- Checkout Button -->
+                    <Button fx:id="checkoutButton" onAction="#handleCheckout"
+                           styleClass="pos-checkout-btn" prefWidth="360" disable="true">
+                        <graphic>
+                            <HBox spacing="10" alignment="CENTER">
+                                <FontIcon iconLiteral="mdi2c-credit-card" iconSize="20" iconColor="#FFFFFF"/>
+                                <Label text="PROCÉDER AU PAIEMENT" styleClass="pos-checkout-text">
+                                    <font><Font name="System Bold" size="14"/></font>
+                                </Label>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- BOTTOM: Status Bar -->
+    <bottom>
+        <HBox styleClass="pos-status-bar" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <Label fx:id="statusLabel" text="Prêt pour nouvelle vente" styleClass="pos-status-text">
+                <font><Font size="12"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Quick Stats -->
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="dailySalesLabel" text="Ventes du jour: 0.00 DH" styleClass="pos-stats-text">
+                    <font><Font name="System Bold" size="11"/></font>
+                </Label>
+                <Label fx:id="totalTransactionsLabel" text="Transactions: 0" styleClass="pos-stats-text">
+                    <font><Font name="System Bold" size="11"/></font>
+                </Label>
+                <Label fx:id="currentTimeLabel" text="12:30:45" styleClass="pos-time-text">
+                    <font><Font name="System Bold" size="12"/></font>
+                </Label>
+            </HBox>
+        </HBox>
+    </bottom>
+</BorderPane>

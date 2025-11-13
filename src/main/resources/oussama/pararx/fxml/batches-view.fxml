@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.BatchController"
+      spacing="20"
+      styleClass="batches-container">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header Section with Search and Add Button -->
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="batches-header">
+        <!-- Search Bar -->
+        <HBox alignment="CENTER_LEFT" spacing="10" HBox.hgrow="ALWAYS" styleClass="search-container">
+            <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#94A3B8" styleClass="search-icon"/>
+            <TextField fx:id="searchField"
+                       promptText="Rechercher par numéro de lot ou produit..."
+                       styleClass="search-field"
+                       HBox.hgrow="ALWAYS">
+                <font><Font size="13"/></font>
+            </TextField>
+        </HBox>
+
+        <!-- Filter and Add Button -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <ComboBox fx:id="filterComboBox" styleClass="filter-combo" prefWidth="200"/>
+
+            <!-- Add Batch Button -->
+            <Button fx:id="addButton" onAction="#handleAdd" styleClass="btn-primary">
+                <graphic>
+                    <HBox spacing="8" alignment="CENTER">
+                        <FontIcon iconLiteral="mdi2p-plus-circle" iconSize="18" iconColor="#FFFFFF"/>
+                        <Label text="Ajouter Lot" styleClass="btn-text">
+                            <font><Font name="System Bold" size="12"/></font>
+                        </Label>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <!-- Stats Cards -->
+    <HBox spacing="15" styleClass="stats-section">
+        <!-- Total Batches Card -->
+        <VBox styleClass="stat-card batch-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-blue">
+                    <FontIcon iconLiteral="mdi2b-barcode-scan" iconSize="24" iconColor="#0077B6"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Total Lots" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalBatchesLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Active Batches Card -->
+        <VBox styleClass="stat-card batch-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-green">
+                    <FontIcon iconLiteral="mdi2c-check-circle" iconSize="24" iconColor="#00A896"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Lots Actifs" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="activeBatchesLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Expiring Soon Card -->
+        <VBox styleClass="stat-card batch-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-orange">
+                    <FontIcon iconLiteral="mdi2a-alert" iconSize="24" iconColor="#F77F00"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Expire Bientôt" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="expiringSoonLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Expired Card -->
+        <VBox styleClass="stat-card batch-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-red">
+                    <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="24" iconColor="#D62828"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Expirés" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="expiredLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Table Section -->
+    <VBox styleClass="table-container" VBox.vgrow="ALWAYS">
+        <TableView fx:id="batchesTable" VBox.vgrow="ALWAYS" styleClass="batches-table">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <!-- Batch Number Column -->
+                <TableColumn fx:id="batchNumberColumn" text="N° Lot" minWidth="130" prefWidth="150"/>
+
+                <!-- Product Column -->
+                <TableColumn fx:id="productColumn" text="Produit" minWidth="150" prefWidth="200"/>
+
+                <!-- Quantity Column -->
+                <TableColumn fx:id="quantityColumn" text="Quantité" minWidth="80" prefWidth="100"/>
+
+                <!-- Expiration Date Column -->
+                <TableColumn fx:id="expirationColumn" text="Date Expiration" minWidth="120" prefWidth="140"/>
+
+                <!-- Days Until Expiration Column -->
+                <TableColumn fx:id="daysUntilExpirationColumn" text="Jours Restants" minWidth="110" prefWidth="130"/>
+
+                <!-- Status Column -->
+                <TableColumn fx:id="statusColumn" text="Statut" minWidth="100" prefWidth="120"/>
+
+                <!-- Actions Column -->
+                <TableColumn fx:id="actionsColumn" text="Actions" minWidth="120" prefWidth="140"/>
+            </columns>
+
+            <!-- Placeholder when table is empty -->
+            <placeholder>
+                <VBox alignment="CENTER" spacing="15" styleClass="empty-placeholder">
+                    <FontIcon iconLiteral="mdi2b-barcode-scan" iconSize="60" iconColor="#CBD5E1"/>
+                    <Label text="Aucun lot trouvé" styleClass="empty-text">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label text="Cliquez sur 'Ajouter Lot' pour commencer" styleClass="empty-subtext">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <!-- Table Footer -->
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="table-footer">
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+            <Label fx:id="tableStatsLabel" text="Total: 0 lots" styleClass="table-stats">
+                <font><Font size="12"/></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="tableStatusLabel" text="Tous les lots" styleClass="table-status">
+                <font><Font size="11"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+</VBox>

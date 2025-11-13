@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.EditInventoryLineController"
+      spacing="20"
+      prefWidth="500"
+      styleClass="dialog-container">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <FontIcon iconLiteral="mdi2p-pencil-box" iconSize="32" iconColor="#00A896"/>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Modifier le comptage" styleClass="dialog-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Corrigez la quantité physique comptée" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- Product Info (Read-only) -->
+    <VBox spacing="12">
+        <Label text="Produit" styleClass="form-label">
+            <font><Font name="System Bold" size="12"/></font>
+        </Label>
+
+        <HBox spacing="15" alignment="CENTER_LEFT" styleClass="product-info-box">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <FontIcon iconLiteral="mdi2p-package-variant" iconSize="32" iconColor="#00A896"/>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label fx:id="productNameLabel" text="Nom du produit" styleClass="product-name">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+                <Label fx:id="productBarcodeLabel" text="Code-barres: 123456789" styleClass="product-detail">
+                    <font><Font size="11"/></font>
+                </Label>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Quantities Grid -->
+    <GridPane hgap="15" vgap="12">
+        <!-- System Quantity (Read-only) -->
+        <Label text="Quantité Système" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label">
+            <font><Font name="System Bold" size="12"/></font>
+        </Label>
+        <HBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="8" alignment="CENTER_LEFT" styleClass="readonly-field">
+            <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+            <FontIcon iconLiteral="mdi2d-database" iconSize="18" iconColor="#64748B"/>
+            <Label fx:id="systemQuantityLabel" text="0" styleClass="readonly-value">
+                <font><Font name="System Bold" size="14"/></font>
+            </Label>
+        </HBox>
+
+        <!-- Physical Quantity (Editable) -->
+        <Label text="Quantité Physique *" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-label">
+            <font><Font name="System Bold" size="12"/></font>
+        </Label>
+        <TextField fx:id="physicalQuantityField"
+                   promptText="Entrez la quantité comptée"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"
+                   styleClass="form-field">
+            <font><Font size="13"/></font>
+        </TextField>
+
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+    </GridPane>
+
+    <!-- Difference Preview -->
+    <VBox spacing="8">
+        <Label text="Écart prévu" styleClass="form-label">
+            <font><Font name="System Bold" size="12"/></font>
+        </Label>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="difference-preview">
+            <padding><Insets top="12" right="15" bottom="12" left="15"/></padding>
+            <FontIcon fx:id="differenceIcon" iconLiteral="mdi2a-alert-circle" iconSize="24" iconColor="#F59E0B"/>
+            <Label fx:id="differenceLabel" text="Aucun écart" styleClass="difference-text">
+                <font><Font name="System Bold" size="14"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+
+    <!-- Notes (Optional) -->
+    <VBox spacing="8">
+        <Label text="Notes (optionnel)" styleClass="form-label">
+            <font><Font name="System Bold" size="12"/></font>
+        </Label>
+        <TextArea fx:id="notesField"
+                  promptText="Ajoutez des notes sur cette correction..."
+                  prefRowCount="2"
+                  wrapText="true"
+                  styleClass="form-textarea">
+            <font><Font size="12"/></font>
+        </TextArea>
+    </VBox>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel" styleClass="btn-cancel" cancelButton="true">
+            <font><Font name="System Bold" size="12"/></font>
+        </Button>
+        <Button fx:id="saveButton" onAction="#handleSave" styleClass="btn-save" defaultButton="true">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label text="Enregistrer" styleClass="btn-text">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

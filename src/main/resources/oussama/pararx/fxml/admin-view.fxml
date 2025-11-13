@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="oussama.pararx.controllers.AdminController"
+            styleClass="root">
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar">
+            <HBox styleClass="sidebar-header" alignment="CENTER_LEFT" spacing="15">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <StackPane styleClass="logo-container">
+                    <ImageView fitWidth="65" fitHeight="65" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/paraRxLogo.png"/>
+                        </image>
+                    </ImageView>
+                </StackPane>
+                <VBox fx:id="logoTextContainer" spacing="0" HBox.hgrow="ALWAYS">
+                    <Label text="ParaRx" styleClass="logo-title">
+                        <font><Font name="System Bold" size="24"/></font>
+                    </Label>
+                    <Label text="Administration" styleClass="logo-subtitle">
+                        <font><Font size="14"/></font>
+                    </Label>
+                </VBox>
+                <Button fx:id="toggleBtn" styleClass="toggle-btn" onAction="#toggleSidebar">
+                    <graphic>
+                        <Label fx:id="toggleIcon" text="☰" styleClass="toggle-icon-label">
+                            <font><Font size="20"/></font>
+                        </Label>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <Separator styleClass="sidebar-separator"/>
+            <ScrollPane styleClass="menu-scroll" fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox styleClass="menu-container" spacing="8">
+                    <padding>
+                        <Insets top="10" right="15" bottom="10" left="15"/>
+                    </padding>
+                    <!-- Dashboard -->
+                    <HBox fx:id="dashboardBtn" styleClass="menu-item, active" spacing="15" onMouseClicked="#showDashboard">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2v-view-dashboard" iconSize="22" iconColor="#00A896" styleClass="menu-icon"/>
+                        <Label fx:id="dashboardText" text="Dashboard" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Produits -->
+                    <HBox fx:id="productsBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showProducts">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2p-package-variant" iconSize="22" iconColor="#0077B6" styleClass="menu-icon"/>
+                        <Label fx:id="productsText" text="Produits" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Catégories -->
+                    <HBox fx:id="categoriesBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showCategories">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2t-tag-multiple" iconSize="22" iconColor="#F77F00" styleClass="menu-icon"/>
+                        <Label fx:id="categoriesText" text="Catégories" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Fournisseurs -->
+                    <HBox fx:id="suppliersBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showSuppliers">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2s-store" iconSize="22" iconColor="#9D4EDD" styleClass="menu-icon"/>
+                        <Label fx:id="suppliersText" text="Fournisseurs" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Stocks -->
+                    <HBox fx:id="stocksBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showStocks">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2c-clipboard-list" iconSize="22" iconColor="#02C39A" styleClass="menu-icon"/>
+                        <Label fx:id="stocksText" text="Stocks" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Lots -->
+                    <HBox fx:id="batchesBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showBatches">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2b-barcode-scan" iconSize="22" iconColor="#E91E63" styleClass="menu-icon"/>
+                        <Label fx:id="batchesText" text="Lots" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Mouvements -->
+                    <HBox fx:id="movementsBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showMovements">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2s-swap-horizontal" iconSize="22" iconColor="#00B4D8" styleClass="menu-icon"/>
+                        <Label fx:id="movementsText" text="Mouvements" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Inventaires -->
+                    <HBox fx:id="inventoriesBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showInventories">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2c-chart-bar" iconSize="22" iconColor="#6A4C93" styleClass="menu-icon"/>
+                        <Label fx:id="inventoriesText" text="Inventaires" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Ventes -->
+                    <HBox fx:id="salesBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showSales">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2c-cash-multiple" iconSize="22" iconColor="#06A77D" styleClass="menu-icon"/>
+                        <Label fx:id="salesText" text="Ventes" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Utilisateurs -->
+                    <HBox fx:id="usersBtn" styleClass="menu-item" spacing="15" onMouseClicked="#showUsers">
+                        <padding>
+                            <Insets top="12" right="15" bottom="12" left="15"/>
+                        </padding>
+                        <FontIcon iconLiteral="mdi2a-account-group" iconSize="22" iconColor="#D62828" styleClass="menu-icon"/>
+                        <Label fx:id="usersText" text="Utilisateurs" styleClass="menu-text">
+                            <font><Font size="14"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Spacer -->
+                    <Region VBox.vgrow="ALWAYS" minHeight="20"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- User Profile (Bottom) -->
+            <HBox fx:id="userProfile" styleClass="user-profile" spacing="12" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <StackPane styleClass="user-avatar">
+                    <FontIcon iconLiteral="mdi2a-account-circle" iconSize="24" iconColor="white" styleClass="avatar-icon"/>
+                </StackPane>
+
+                <VBox fx:id="userInfo" spacing="2" HBox.hgrow="ALWAYS">
+                    <Label fx:id="userNameLabel" text="Admin User" styleClass="user-name">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                    <Label fx:id="userRoleLabel" text="Administrateur" styleClass="user-role">
+                        <font><Font size="11"/></font>
+                    </Label>
+                </VBox>
+
+                <Label text="●" styleClass="status-online">
+                    <font><Font size="12"/></font>
+                </Label>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ========== MAIN CONTENT (CENTER) ========== -->
+    <center>
+        <VBox styleClass="main-content" VBox.vgrow="ALWAYS">
+
+            <!-- Header Bar -->
+            <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="20" right="30" bottom="20" left="30"/>
+                </padding>
+
+                <!-- Page Title & Breadcrumb -->
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title">
+                        <font><Font name="System Bold" size="28"/></font>
+                    </Label>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <FontIcon iconLiteral="mdi2h-home" iconSize="14" iconColor="#94A3B8" styleClass="breadcrumb-icon"/>
+                        <Label fx:id="breadcrumb" text="Accueil / Dashboard" styleClass="breadcrumb-text">
+                            <font><Font size="12"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+
+                <!-- Date & Time -->
+                <VBox spacing="5" alignment="CENTER_RIGHT">
+                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                        <FontIcon iconLiteral="mdi2c-calendar" iconSize="16" iconColor="#00A896" styleClass="header-icon"/>
+                        <Label fx:id="headerDateLabel" text="07 Octobre 2025" styleClass="header-date">
+                            <font><Font name="System Bold" size="14"/></font>
+                        </Label>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                        <FontIcon iconLiteral="mdi2c-clock-outline" iconSize="16" iconColor="#00A896" styleClass="header-icon"/>
+                        <Label fx:id="headerTimeLabel" text="10:30" styleClass="header-time">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                    </HBox>
+                </VBox>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button fx:id="logoutButton" onAction="#handleLogout" styleClass="pos-logout-icon-btn">
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2e-exit-to-app" iconSize="20" iconColor="#FFFFFF"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+
+            <!-- Content Area without ScrollPane -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20" right="30" bottom="30" left="30"/>
+                </padding>
+
+                    <!-- Dashboard Content (Default) -->
+                    <VBox fx:id="dashboardContent" spacing="25">
+
+                        <!-- Stats Cards -->
+                        <GridPane hgap="20" vgap="20" styleClass="stats-grid">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="25" minWidth="200"/>
+                                <ColumnConstraints percentWidth="25" minWidth="200"/>
+                                <ColumnConstraints percentWidth="25" minWidth="200"/>
+                                <ColumnConstraints percentWidth="25" minWidth="200"/>
+                            </columnConstraints>
+
+                            <!-- Card 1: Revenue -->
+                            <VBox styleClass="stat-card, card-purple" spacing="15" GridPane.columnIndex="0">
+                                <HBox alignment="CENTER_LEFT" spacing="15">
+                                    <StackPane styleClass="stat-icon-box, icon-purple">
+                                        <FontIcon iconLiteral="mdi2c-cash-multiple" iconSize="32" iconColor="#00A896" styleClass="stat-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Chiffre d'Affaires du Jour" styleClass="stat-label">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                        <Label fx:id="revenueValue" text="0 DH" styleClass="stat-value">
+                                            <font><Font name="System Bold" size="26"/></font>
+                                        </Label>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Card 2: Orders -->
+                            <VBox styleClass="stat-card, card-blue" spacing="15" GridPane.columnIndex="1">
+                                <HBox alignment="CENTER_LEFT" spacing="15">
+                                    <StackPane styleClass="stat-icon-box, icon-blue">
+                                        <FontIcon iconLiteral="mdi2c-cart" iconSize="32" iconColor="#0077B6" styleClass="stat-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Ventes Aujourd'hui" styleClass="stat-label">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                        <Label fx:id="ordersValue" text="856" styleClass="stat-value">
+                                            <font><Font name="System Bold" size="26"/></font>
+                                        </Label>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Card 3: Products -->
+                            <VBox styleClass="stat-card, card-green" spacing="15" GridPane.columnIndex="2">
+                                <HBox alignment="CENTER_LEFT" spacing="15">
+                                    <StackPane styleClass="stat-icon-box, icon-green">
+                                        <FontIcon iconLiteral="mdi2p-package-variant" iconSize="32" iconColor="#02C39A" styleClass="stat-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Produits en Stock" styleClass="stat-label">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                        <Label fx:id="productsValue" text="1,245" styleClass="stat-value">
+                                            <font><Font name="System Bold" size="26"/></font>
+                                        </Label>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Card 4: Alerts -->
+                            <VBox styleClass="stat-card, card-orange" spacing="15" GridPane.columnIndex="3">
+                                <HBox alignment="CENTER_LEFT" spacing="15">
+                                    <StackPane styleClass="stat-icon-box, icon-orange">
+                                        <FontIcon iconLiteral="mdi2a-alert" iconSize="32" iconColor="#F77F00" styleClass="stat-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Alertes Stock Bas" styleClass="stat-label">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                        <Label fx:id="alertsValue" text="23" styleClass="stat-value">
+                                            <font><Font name="System Bold" size="26"/></font>
+                                        </Label>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </GridPane>
+
+                        <!-- Charts & Activity Row -->
+                        <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+                            <!-- Sales Chart -->
+                            <VBox styleClass="content-card" spacing="20" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Ventes de la Semaine" styleClass="card-title">
+                                            <font><Font name="System Bold" size="18"/></font>
+                                        </Label>
+                                        <Label text="Vue d'ensemble des performances" styleClass="card-subtitle">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                    </VBox>
+                                    <Button text="Voir Rapport" styleClass="btn-secondary">
+                                        <font><Font size="12"/></font>
+                                    </Button>
+                                </HBox>
+
+                                <!-- Sales Chart -->
+                                <BarChart fx:id="weeklySalesChart" VBox.vgrow="ALWAYS" legendVisible="false"
+                                         animated="true" categoryGap="20" barGap="5">
+                                    <xAxis>
+                                        <CategoryAxis side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis side="LEFT" label="Chiffre d'Affaires (DH)" />
+                                    </yAxis>
+                                </BarChart>
+                            </VBox>
+
+                            <!-- Products Expiring Soon -->
+                            <VBox styleClass="content-card" spacing="20" prefWidth="500">
+                                <HBox alignment="CENTER">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label text="Produits à Péremption Proche" styleClass="card-title">
+                                            <font><Font name="System Bold" size="18"/></font>
+                                        </Label>
+                                        <Label text="Lots expirant dans les 30 prochains jours" styleClass="card-subtitle">
+                                            <font><Font size="12"/></font>
+                                        </Label>
+                                    </VBox>
+                                    <Button text="Voir Tous" styleClass="btn-secondary" onAction="#showBatches">
+                                        <font><Font size="12"/></font>
+                                    </Button>
+                                </HBox>
+
+                                <!-- Expiring Products Table -->
+                                <TableView fx:id="expiringProductsTable" VBox.vgrow="ALWAYS" styleClass="products-table">
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                                    </columnResizePolicy>
+                                    <columns>
+                                        <TableColumn fx:id="expiringProductNameColumn" text="Produit" prefWidth="180" minWidth="140"/>
+                                        <TableColumn fx:id="expiringBatchNumberColumn" text="N° Lot" prefWidth="120" minWidth="100"/>
+                                        <TableColumn fx:id="expirationDateColumn" text="Date Expiration" prefWidth="110" minWidth="100"/>
+                                        <TableColumn fx:id="daysRemainingColumn" text="Jours Restants" prefWidth="90" minWidth="80"/>
+                                    </columns>
+                                    <placeholder>
+                                        <VBox alignment="CENTER" spacing="10" styleClass="empty-placeholder">
+                                            <FontIcon iconLiteral="mdi2c-check-circle" iconSize="48" iconColor="#4CAF50"/>
+                                            <Label text="Aucun produit à péremption proche" styleClass="empty-text">
+                                                <font><Font name="System Bold" size="14"/></font>
+                                            </Label>
+                                            <Label text="Tous les lots ont des dates d'expiration lointaines" styleClass="empty-subtext">
+                                                <font><Font size="12"/></font>
+                                            </Label>
+                                        </VBox>
+                                    </placeholder>
+                                </TableView>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+            </StackPane>
+
+            <!-- Footer Copyright -->
+            <HBox alignment="CENTER" styleClass="footer">
+                <padding>
+                    <Insets top="15" bottom="15"/>
+                </padding>
+                <Label styleClass="copyright" text="ParaRx © 2025 Powered By OTechSolution">
+                    <font>
+                        <Font size="11"/>
+                    </font>
+                </Label>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

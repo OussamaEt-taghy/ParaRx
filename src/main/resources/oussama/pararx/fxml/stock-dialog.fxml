@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="20"
+      styleClass="dialog-container"
+      prefWidth="600"
+      prefHeight="500"
+      maxHeight="500">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="dialog-header">
+        <StackPane styleClass="dialog-icon-container">
+            <FontIcon fx:id="dialogIcon" iconLiteral="mdi2p-package-variant-closed" iconSize="28" iconColor="#10B981"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="dialogTitle" text="Ajuster le Stock" styleClass="dialog-title">
+                <font><Font name="System Bold" size="20"/></font>
+            </Label>
+            <Label fx:id="dialogSubtitle" text="Modifiez la quantité en stock" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- Form Content -->
+    <VBox spacing="18" styleClass="dialog-form" VBox.vgrow="ALWAYS">
+
+        <!-- Product Information Section -->
+        <VBox spacing="12">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <FontIcon iconLiteral="mdi2p-package-variant" iconSize="18" iconColor="#02C39A"/>
+                <Label text="Informations du produit" styleClass="section-title">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+            </HBox>
+
+            <GridPane hgap="15" vgap="12" styleClass="info-grid">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <!-- Product Name -->
+                <Label text="Nom du produit:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <font><Font name="System Bold" size="12"/></font>
+                </Label>
+                <Label fx:id="productNameLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <font><Font size="12"/></font>
+                </Label>
+
+                <!-- Code-barres -->
+                <Label text="Code-barres:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <font><Font name="System Bold" size="12"/></font>
+                </Label>
+                <Label fx:id="codeBarreLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <font><Font size="12"/></font>
+                </Label>
+
+                <!-- Segment -->
+                <Label text="Segment:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <font><Font name="System Bold" size="12"/></font>
+                </Label>
+                <Label fx:id="segmentLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <font><Font size="12"/></font>
+                </Label>
+
+                <!-- Stock Minimum -->
+                <Label text="Stock minimum:" styleClass="info-label" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                    <font><Font name="System Bold" size="12"/></font>
+                </Label>
+                <Label fx:id="minStockLabel" text="-" styleClass="info-value" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <font><Font size="12"/></font>
+                </Label>
+            </GridPane>
+        </VBox>
+
+        <!-- Stock Adjustment Section -->
+        <VBox spacing="12">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <FontIcon iconLiteral="mdi2c-chart-box" iconSize="18" iconColor="#0077B6"/>
+                <Label text="Ajustement du stock" styleClass="section-title">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+            </HBox>
+
+            <!-- Current vs New Quantity -->
+            <HBox spacing="20" alignment="CENTER" style="-fx-background-color: #f8fafc; -fx-padding: 15; -fx-background-radius: 8;">
+                <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="Quantité actuelle" styleClass="field-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="currentQuantityLabel" text="0" styleClass="quantity-display quantity-current">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+
+                <FontIcon iconLiteral="mdi2a-arrow-right" iconSize="24" iconColor="#94A3B8"/>
+
+                <VBox spacing="5" HBox.hgrow="ALWAYS" alignment="CENTER">
+                    <Label text="Nouvelle quantité" styleClass="field-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="newQuantityLabel" text="0" styleClass="quantity-display quantity-new">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <!-- Adjustment Methods -->
+            <VBox spacing="15">
+                <!-- Set Exact Quantity -->
+                <VBox spacing="8">
+                    <Label text="Définir une quantité exacte" styleClass="field-label">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="exactQuantityField"
+                                   promptText="Ex: 50"
+                                   styleClass="dialog-field"
+                                   prefWidth="120">
+                            <font><Font size="13"/></font>
+                        </TextField>
+                        <Button fx:id="setExactButton" text="Définir" styleClass="btn-secondary">
+                            <font><Font size="12"/></font>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <!-- Quick Adjustments -->
+                <VBox spacing="8">
+                    <Label text="Ajustements rapides" styleClass="field-label">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="adjustmentField"
+                                   promptText="Ex: +10 ou -5"
+                                   styleClass="dialog-field"
+                                   prefWidth="120">
+                            <font><Font size="13"/></font>
+                        </TextField>
+                        <Button fx:id="adjustButton" text="Ajuster" styleClass="btn-secondary">
+                            <font><Font size="12"/></font>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <!-- Quick Action Buttons -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button fx:id="add10Button" text="+10" styleClass="btn-quick btn-quick-add">
+                        <font><Font size="11"/></font>
+                    </Button>
+                    <Button fx:id="add50Button" text="+50" styleClass="btn-quick btn-quick-add">
+                        <font><Font size="11"/></font>
+                    </Button>
+                    <Button fx:id="sub10Button" text="-10" styleClass="btn-quick btn-quick-sub">
+                        <font><Font size="11"/></font>
+                    </Button>
+                    <Button fx:id="sub50Button" text="-50" styleClass="btn-quick btn-quick-sub">
+                        <font><Font size="11"/></font>
+                    </Button>
+                    <Button fx:id="zeroButton" text="Vider" styleClass="btn-quick btn-quick-zero">
+                        <font><Font size="11"/></font>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+
+    </VBox>
+
+    <!-- Error Message -->
+    <HBox fx:id="errorContainer" spacing="10" alignment="CENTER_LEFT" styleClass="error-container" managed="false" visible="false">
+        <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="18" iconColor="#D62828"/>
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" HBox.hgrow="ALWAYS">
+            <font><Font size="12"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Buttons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" styleClass="btn-cancel" cancelButton="true">
+            <font><Font size="13"/></font>
+        </Button>
+        <Button fx:id="saveButton" styleClass="btn-save" defaultButton="true">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label text="Enregistrer" styleClass="btn-text">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

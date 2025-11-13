@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.ValidateRecoveryCodeDialogController"
+      styleClass="dialog-container"
+      spacing="20"
+      prefWidth="500"
+      prefHeight="480">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="8" styleClass="dialog-header">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <StackPane styleClass="dialog-icon-container">
+                <FontIcon iconLiteral="mdi2s-shield-key" iconSize="28" iconColor="#10B981"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="Valider Code de Récupération" styleClass="dialog-title">
+                    <font><Font name="System Bold" size="20"/></font>
+                </Label>
+                <Label text="Réinitialisez le mot de passe avec un code de récupération" styleClass="dialog-subtitle">
+                    <font><Font size="13"/></font>
+                </Label>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Form Content -->
+    <VBox spacing="18" VBox.vgrow="ALWAYS">
+
+        <!-- Message d'information -->
+        <HBox spacing="10" styleClass="info-box" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <FontIcon iconLiteral="mdi2i-information-outline" iconSize="20" iconColor="#3B82F6"/>
+            <Label text="Entrez le code de récupération fourni par l'utilisateur pour valider et réinitialiser son mot de passe."
+                   wrapText="true" styleClass="info-text">
+                <font><Font size="12"/></font>
+            </Label>
+        </HBox>
+
+        <!-- Recovery Code Field -->
+        <VBox spacing="8">
+            <Label text="Code de récupération (6 caractères) *" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <TextField fx:id="recoveryCodeField"
+                      promptText="Ex: ABC123"
+                      styleClass="styled-text-field">
+                <font><Font name="Courier New" size="16"/></font>
+            </TextField>
+        </VBox>
+
+        <!-- Username Display (after validation) -->
+        <VBox fx:id="usernameBox" spacing="8" visible="false" managed="false">
+            <Label text="Utilisateur :" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="info-display-box">
+                <padding>
+                    <Insets top="12" right="12" bottom="12" left="12"/>
+                </padding>
+                <FontIcon iconLiteral="mdi2a-account-check" iconSize="20" iconColor="#10B981"/>
+                <Label fx:id="usernameLabel" text="" styleClass="info-display-text">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+            </HBox>
+        </VBox>
+
+        <!-- New Password Field (after validation) -->
+        <VBox fx:id="newPasswordBox" spacing="8" visible="false" managed="false">
+            <Label text="Nouveau mot de passe *" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <HBox spacing="0" styleClass="password-field-container">
+                <PasswordField fx:id="newPasswordField"
+                              promptText="Entrez le nouveau mot de passe (min. 8 caractères)"
+                              styleClass="styled-password-field"
+                              HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="newPasswordVisibleField"
+                          promptText="Entrez le nouveau mot de passe (min. 8 caractères)"
+                          styleClass="styled-password-field"
+                          visible="false"
+                          managed="false"
+                          HBox.hgrow="ALWAYS"/>
+                <Button fx:id="togglePasswordBtn"
+                       styleClass="password-toggle-btn"
+                       onAction="#togglePasswordVisibility">
+                    <graphic>
+                        <FontIcon fx:id="passwordIcon" iconLiteral="mdi2e-eye-outline" iconSize="18" iconColor="#64748B"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- Confirm Password Field (after validation) -->
+        <VBox fx:id="confirmPasswordBox" spacing="8" visible="false" managed="false">
+            <Label text="Confirmer le mot de passe *" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <HBox spacing="0" styleClass="password-field-container">
+                <PasswordField fx:id="confirmPasswordField"
+                              promptText="Confirmez le nouveau mot de passe"
+                              styleClass="styled-password-field"
+                              HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="confirmPasswordVisibleField"
+                          promptText="Confirmez le nouveau mot de passe"
+                          styleClass="styled-password-field"
+                          visible="false"
+                          managed="false"
+                          HBox.hgrow="ALWAYS"/>
+                <Button fx:id="toggleConfirmPasswordBtn"
+                       styleClass="password-toggle-btn"
+                       onAction="#toggleConfirmPasswordVisibility">
+                    <graphic>
+                        <FontIcon fx:id="confirmPasswordIcon" iconLiteral="mdi2e-eye-outline" iconSize="18" iconColor="#64748B"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <!-- Error Container -->
+        <HBox fx:id="errorContainer" spacing="10" styleClass="error-box" alignment="CENTER_LEFT"
+              visible="false" managed="false">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="20" iconColor="#DC2626"/>
+            <Label fx:id="errorLabel" text="" wrapText="true" styleClass="error-text" HBox.hgrow="ALWAYS">
+                <font><Font size="12"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+
+    <!-- Actions -->
+    <HBox fx:id="actionButtons" spacing="12" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10"/>
+        </padding>
+        <Button fx:id="cancelButton" text="Annuler" styleClass="secondary-button" onAction="#handleCancel">
+            <font><Font name="System Bold" size="13"/></font>
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+        </Button>
+        <Button fx:id="validateButton" text="Valider le code" styleClass="primary-button" onAction="#handleValidate">
+            <graphic>
+                <FontIcon iconLiteral="mdi2c-check-circle" iconSize="16" iconColor="white"/>
+            </graphic>
+            <font><Font name="System Bold" size="13"/></font>
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+        </Button>
+        <Button fx:id="resetButton" text="Réinitialiser" styleClass="primary-button" onAction="#handleReset"
+                visible="false" managed="false">
+            <graphic>
+                <FontIcon iconLiteral="mdi2k-key-change" iconSize="16" iconColor="white"/>
+            </graphic>
+            <font><Font name="System Bold" size="13"/></font>
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+        </Button>
+    </HBox>
+
+</VBox>

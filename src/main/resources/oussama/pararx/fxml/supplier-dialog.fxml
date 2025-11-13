@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="20"
+      styleClass="dialog-container"
+      prefWidth="480">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="dialog-header">
+        <StackPane styleClass="dialog-icon-container">
+            <FontIcon fx:id="dialogIcon" iconLiteral="mdi2t-truck-delivery" iconSize="28" iconColor="#0077B6"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="dialogTitle" text="Nouveau Fournisseur" styleClass="dialog-title">
+                <font><Font name="System Bold" size="20"/></font>
+            </Label>
+            <Label fx:id="dialogSubtitle" text="Remplissez les informations ci-dessous" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- Form -->
+    <VBox spacing="18" styleClass="dialog-form">
+        <!-- Nom -->
+        <VBox spacing="8">
+            <Label text="Nom du fournisseur *" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <TextField fx:id="nameField"
+                       promptText="Ex: Pharmacie Centrale, Laboratoires Sanofi..."
+                       styleClass="dialog-field">
+                <font><Font size="13"/></font>
+            </TextField>
+        </VBox>
+
+        <!-- Téléphone -->
+        <VBox spacing="8">
+            <Label text="Téléphone (optionnel)" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <TextField fx:id="phoneField"
+                       promptText="Ex: +33 1 42 34 56 78"
+                       styleClass="dialog-field">
+                <font><Font size="13"/></font>
+            </TextField>
+        </VBox>
+
+        <!-- Adresse -->
+        <VBox spacing="8">
+            <Label text="Adresse (optionnel)" styleClass="field-label">
+                <font><Font name="System Bold" size="13"/></font>
+            </Label>
+            <TextArea fx:id="addressField"
+                      promptText="Adresse complète du fournisseur..."
+                      styleClass="dialog-field"
+                      prefRowCount="3"
+                      wrapText="true">
+                <font><Font size="13"/></font>
+            </TextArea>
+        </VBox>
+    </VBox>
+
+    <!-- Error Message -->
+    <HBox fx:id="errorContainer" spacing="10" alignment="CENTER_LEFT" styleClass="error-container" managed="false" visible="false">
+        <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="18" iconColor="#D62828"/>
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" HBox.hgrow="ALWAYS">
+            <font><Font size="12"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Buttons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" styleClass="btn-cancel" cancelButton="true">
+            <font><Font size="13"/></font>
+        </Button>
+        <Button fx:id="saveButton" styleClass="btn-save" defaultButton="true">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label fx:id="saveButtonText" text="Enregistrer" styleClass="btn-text">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

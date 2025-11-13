@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.AddInventoryProductController"
+      spacing="20"
+      styleClass="dialog-container"
+      prefWidth="700"
+      prefHeight="500">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="dialog-header">
+        <StackPane styleClass="dialog-icon-container">
+            <FontIcon fx:id="dialogIcon" iconLiteral="mdi2p-package-variant" iconSize="28" iconColor="#00A896"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label text="Ajouter un produit à l'inventaire" styleClass="dialog-title">
+                <font><Font name="System Bold" size="20"/></font>
+            </Label>
+            <Label fx:id="inventoryNumberLabel" text="Inventaire: INV-000001" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- ScrollPane pour la responsivité -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" styleClass="dialog-scroll">
+        <content>
+            <!-- Form -->
+            <VBox spacing="18" styleClass="dialog-form">
+                <!-- GridPane pour 2 inputs par ligne -->
+                <GridPane hgap="20" vgap="18">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" prefWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- Ligne 1: Désignation (span full width) -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="4">
+                        <Label text="Désignation *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <ComboBox fx:id="productComboBox"
+                                  promptText="Sélectionnez un produit..."
+                                  styleClass="dialog-field"
+                                  maxWidth="Infinity">
+                            <tooltip>
+                                <Tooltip text="Sélectionnez le produit à compter"/>
+                            </tooltip>
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Ligne 2: Quantité Système + Quantité Physique -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Quantité Système (actuelle)" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="info-box">
+                            <Label fx:id="systemQuantityLabel" text="0" styleClass="info-value">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                            <Label text="unités en stock" styleClass="info-text">
+                                <font><Font size="12"/></font>
+                            </Label>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Quantité Physique Comptée *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <TextField fx:id="physicalQuantityField"
+                                   promptText="Entrez la quantité comptée..."
+                                   styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                            <tooltip>
+                                <Tooltip text="Entrez la quantité réellement comptée physiquement"/>
+                            </tooltip>
+                        </TextField>
+                    </VBox>
+
+                    <!-- Ligne 3: Écart (span full width) -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="4">
+                        <Label text="Écart (Physique - Système)" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <HBox fx:id="differenceBox" spacing="10" alignment="CENTER_LEFT" styleClass="difference-box">
+                            <Label fx:id="differenceLabel" text="0" styleClass="difference-value">
+                                <font><Font name="System Bold" size="18"/></font>
+                            </Label>
+                            <Label fx:id="differenceTextLabel" text="" styleClass="difference-text">
+                                <font><Font size="12"/></font>
+                            </Label>
+                        </HBox>
+                    </VBox>
+                </GridPane>
+
+                <!-- Info Message -->
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="info-message">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <FontIcon iconLiteral="mdi2i-information" iconSize="18" iconColor="#3B82F6"/>
+                    <Label text="L'écart sera calculé automatiquement : Quantité Physique - Quantité Système"
+                           wrapText="true" styleClass="info-message-text" HBox.hgrow="ALWAYS">
+                        <font><Font size="11"/></font>
+                    </Label>
+                </HBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+    <!-- Buttons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel" styleClass="btn-cancel" cancelButton="true">
+            <font><Font size="13"/></font>
+        </Button>
+        <Button fx:id="addButton" styleClass="btn-save" defaultButton="true" onAction="#handleAdd">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label text="Ajouter" styleClass="btn-text">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

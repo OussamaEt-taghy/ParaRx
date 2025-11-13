@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.MovementsHistoryController"
+      spacing="20"
+      prefHeight="600"
+      minHeight="0"
+      styleClass="movements-container">
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+
+    <!-- Header Section with Search and Filters -->
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="movements-header">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Search Bar -->
+        <HBox alignment="CENTER_LEFT" spacing="10" HBox.hgrow="ALWAYS" styleClass="search-container">
+            <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#94A3B8" styleClass="search-icon"/>
+            <TextField fx:id="searchField"
+                       promptText="Rechercher par produit, utilisateur..."
+                       styleClass="search-field"
+                       HBox.hgrow="ALWAYS"
+                       onKeyReleased="#handleSearch">
+                <font><Font size="13"/></font>
+            </TextField>
+        </HBox>
+
+        <!-- Movement Type Filter -->
+        <ComboBox fx:id="movementTypeComboBox" styleClass="movement-filter-combo"
+                 promptText="Type de mouvement" onAction="#handleMovementTypeChange">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Tous les mouvements"/>
+                    <String fx:value="Entrées"/>
+                    <String fx:value="Sorties"/>
+                    <String fx:value="Ajustements"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <!-- Date Filters -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <!-- Date Range Selector -->
+            <ComboBox fx:id="dateRangeComboBox" styleClass="date-filter-combo"
+                     promptText="Période" onAction="#handleDateRangeChange">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Aujourd'hui"/>
+                        <String fx:value="Cette semaine"/>
+                        <String fx:value="Ce mois"/>
+                        <String fx:value="Cette année"/>
+                        <String fx:value="Personnalisée"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <!-- Custom Date Pickers (hidden by default) -->
+            <HBox fx:id="customDateBox" spacing="8" visible="false" managed="false">
+                <DatePicker fx:id="startDatePicker" promptText="Date début" styleClass="date-picker"/>
+                <Label text="à" styleClass="date-separator"/>
+                <DatePicker fx:id="endDatePicker" promptText="Date fin" styleClass="date-picker"/>
+                <Button fx:id="applyDateFilterButton" onAction="#handleApplyDateFilter"
+                       styleClass="btn-apply-filter">
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <!-- Export Button -->
+            <Button fx:id="exportButton" onAction="#handleExport" styleClass="btn-export">
+                <graphic>
+                    <HBox spacing="8" alignment="CENTER">
+                        <FontIcon iconLiteral="mdi2d-download" iconSize="18" iconColor="#FFFFFF"/>
+                        <Label text="Exporter" styleClass="btn-text">
+                            <font><Font name="System Bold" size="12"/></font>
+                        </Label>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <!-- Stats Cards -->
+    <HBox spacing="15" styleClass="stats-section">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Total Movements Card -->
+        <VBox styleClass="stat-card movements-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-purple">
+                    <FontIcon iconLiteral="mdi2s-swap-vertical" iconSize="24" iconColor="#00A896"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Total Mouvements" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalMovementsLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Entries Card -->
+        <VBox styleClass="stat-card movements-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-green">
+                    <FontIcon iconLiteral="mdi2a-arrow-down-thick" iconSize="24" iconColor="#02C39A"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Entrées" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalEntriesLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Exits Card -->
+        <VBox styleClass="stat-card movements-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-orange">
+                    <FontIcon iconLiteral="mdi2a-arrow-up-thick" iconSize="24" iconColor="#F77F00"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Sorties" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalExitsLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Adjustments Card -->
+        <VBox styleClass="stat-card movements-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-blue">
+                    <FontIcon iconLiteral="mdi2c-cog" iconSize="24" iconColor="#0077B6"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Ajustements" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalAdjustmentsLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Table Section -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="table-container">
+        <TableView fx:id="movementsTable" VBox.vgrow="ALWAYS" styleClass="movements-table">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <!-- Movement Type Column -->
+                <TableColumn fx:id="movementTypeColumn" text="Type" minWidth="100" prefWidth="120"/>
+
+                <!-- Product Column -->
+                <TableColumn fx:id="productColumn" text="Désignation" minWidth="180" prefWidth="200"/>
+
+                <!-- Quantity Column -->
+                <TableColumn fx:id="quantityColumn" text="Quantité" minWidth="80" prefWidth="100"/>
+
+                <!-- User Column -->
+                <TableColumn fx:id="userColumn" text="Utilisateur" minWidth="120" prefWidth="140"/>
+
+                <!-- Date Column -->
+                <TableColumn fx:id="dateColumn" text="Date" minWidth="130" prefWidth="150"/>
+
+                <!-- Created By Column -->
+                <TableColumn fx:id="createdByColumn" text="Créé par" minWidth="100" prefWidth="120"/>
+
+                <!-- Actions Column -->
+                <TableColumn fx:id="actionsColumn" text="Actions" minWidth="80" prefWidth="100" sortable="false"/>
+            </columns>
+
+            <!-- Placeholder when table is empty -->
+            <placeholder>
+                <VBox alignment="CENTER" spacing="15" styleClass="empty-placeholder">
+                    <FontIcon iconLiteral="mdi2p-package-variant" iconSize="60" iconColor="#CBD5E1"/>
+                    <Label text="Aucun mouvement trouvé" styleClass="empty-text">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label text="Les mouvements de stock apparaîtront ici" styleClass="empty-subtext">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <!-- Pagination -->
+        <HBox fx:id="paginationBox" alignment="CENTER" spacing="8" styleClass="pagination-container">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- Previous Button -->
+            <Button fx:id="prevButton" styleClass="pagination-arrow" onAction="#handlePreviousPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-left" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+
+            <!-- Page Buttons Container -->
+            <HBox fx:id="pageButtonsContainer" spacing="5" alignment="CENTER"/>
+
+            <!-- Next Button -->
+            <Button fx:id="nextButton" styleClass="pagination-arrow" onAction="#handleNextPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-right" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- Table Footer with Stats -->
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="table-footer">
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+
+            <!-- Statistics Labels -->
+            <Label fx:id="totalLabel" text="Total: 0 mouvements" styleClass="table-stats">
+                <font><Font name="System Bold" size="12"/></font>
+            </Label>
+
+            <Label fx:id="filteredLabel" text="Affichés: 0" styleClass="table-stats">
+                <font><Font size="11"/></font>
+            </Label>
+
+            <Label fx:id="selectedPeriodLabel" text="Période: Toutes" styleClass="table-stats">
+                <font><Font size="11"/></font>
+            </Label>
+
+            <Label fx:id="movementTypeLabel" text="Type: Tous" styleClass="table-stats">
+                <font><Font size="11"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="statusLabel" text="Chargement..." styleClass="table-status">
+                <font><Font size="11"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+</VBox>

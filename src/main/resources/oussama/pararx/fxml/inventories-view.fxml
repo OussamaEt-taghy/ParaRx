@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.InventoryController"
+      spacing="20"
+      prefHeight="600"
+      minHeight="0"
+      styleClass="inventories-container">
+    <padding>
+        <Insets top="0" right="0" bottom="0" left="0"/>
+    </padding>
+
+    <!-- Header Section with Search and Add Button -->
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="inventories-header">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Search Bar -->
+        <HBox alignment="CENTER_LEFT" spacing="10" HBox.hgrow="ALWAYS" styleClass="search-container">
+            <FontIcon iconLiteral="mdi2m-magnify" iconSize="20" iconColor="#94A3B8" styleClass="search-icon"/>
+            <TextField fx:id="searchField"
+                       promptText="Rechercher par numéro d'inventaire..."
+                       styleClass="search-field"
+                       HBox.hgrow="ALWAYS">
+                <font><Font size="13"/></font>
+            </TextField>
+        </HBox>
+
+        <!-- Filter Buttons -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <!-- Filter by Status -->
+            <ComboBox fx:id="statusFilterComboBox" styleClass="filter-combo"
+                     promptText="État" onAction="#handleStatusFilterChange"/>
+
+            <!-- Add Button -->
+            <Button fx:id="addButton" onAction="#handleCreateInventory" styleClass="btn-primary">
+                <graphic>
+                    <HBox spacing="8" alignment="CENTER">
+                        <FontIcon iconLiteral="mdi2p-plus-circle" iconSize="18" iconColor="#FFFFFF"/>
+                        <Label text="Nouvel Inventaire" styleClass="btn-text">
+                            <font><Font name="System Bold" size="12"/></font>
+                        </Label>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+    </HBox>
+
+    <!-- Stats Cards -->
+    <HBox spacing="15" styleClass="stats-section">
+        <VBox.margin>
+            <Insets bottom="10"/>
+        </VBox.margin>
+
+        <!-- Total Inventories Card -->
+        <VBox styleClass="stat-card inventory-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-purple">
+                    <FontIcon iconLiteral="mdi2c-clipboard-list" iconSize="24" iconColor="#6A4C93"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Total Inventaires" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="totalInventoriesLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- In Progress Card -->
+        <VBox styleClass="stat-card inventory-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-orange">
+                    <FontIcon iconLiteral="mdi2p-progress-clock" iconSize="24" iconColor="#F77F00"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="En Cours" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="inProgressLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Completed Card -->
+        <VBox styleClass="stat-card inventory-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-blue">
+                    <FontIcon iconLiteral="mdi2c-check-circle" iconSize="24" iconColor="#0077B6"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Terminés" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="completedLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Validated Card -->
+        <VBox styleClass="stat-card inventory-stat-card" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox styleClass="stat-icon-box icon-green">
+                    <FontIcon iconLiteral="mdi2c-check-decagram" iconSize="24" iconColor="#00A896"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Validés" styleClass="stat-label">
+                        <font><Font name="System Bold" size="12"/></font>
+                    </Label>
+                    <Label fx:id="validatedLabel" text="0" styleClass="stat-value">
+                        <font><Font name="System Bold" size="18"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Table Section -->
+    <VBox VBox.vgrow="ALWAYS" styleClass="table-container">
+        <TableView fx:id="inventoriesTable" VBox.vgrow="ALWAYS" styleClass="inventories-table">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <!-- Inventory Number Column -->
+                <TableColumn fx:id="inventoryNumberColumn" text="N° Inventaire" minWidth="120" prefWidth="150"/>
+
+                <!-- Date Column -->
+                <TableColumn fx:id="inventoryDateColumn" text="Date" minWidth="120" prefWidth="150"/>
+
+                <!-- Status Column -->
+                <TableColumn fx:id="statusColumn" text="État" minWidth="100" prefWidth="120"/>
+
+                <!-- Items Count Column -->
+                <TableColumn fx:id="itemsCountColumn" text="Nb. Produits" minWidth="80" prefWidth="100"/>
+
+                <!-- Products List Column -->
+                <TableColumn fx:id="productsListColumn" text="Produits Comptés" minWidth="200" prefWidth="250"/>
+
+                <!-- Created At Column -->
+                <TableColumn fx:id="createdAtColumn" text="Créé le" minWidth="120" prefWidth="150"/>
+
+                <!-- Updated At Column -->
+                <TableColumn fx:id="updatedAtColumn" text="Dernière MAJ" minWidth="120" prefWidth="150"/>
+
+                <!-- Actions Column -->
+                <TableColumn fx:id="actionsColumn" text="Actions" minWidth="120" prefWidth="150" sortable="false"/>
+            </columns>
+
+            <!-- Placeholder when table is empty -->
+            <placeholder>
+                <VBox alignment="CENTER" spacing="15" styleClass="empty-placeholder">
+                    <FontIcon iconLiteral="mdi2c-clipboard-list" iconSize="60" iconColor="#CBD5E1"/>
+                    <Label text="Aucun inventaire trouvé" styleClass="empty-text">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+                    <Label text="Cliquez sur 'Nouvel Inventaire' pour commencer" styleClass="empty-subtext">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+        <!-- Pagination -->
+        <HBox fx:id="paginationBox" alignment="CENTER" spacing="8" styleClass="pagination-container">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- Previous Button -->
+            <Button fx:id="prevButton" styleClass="pagination-arrow" onAction="#handlePreviousPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-left" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+
+            <!-- Page Buttons Container -->
+            <HBox fx:id="pageButtonsContainer" spacing="5" alignment="CENTER"/>
+
+            <!-- Next Button -->
+            <Button fx:id="nextButton" styleClass="pagination-arrow" onAction="#handleNextPage">
+                <graphic>
+                    <FontIcon iconLiteral="mdi2c-chevron-right" iconSize="18" iconColor="#64748B"/>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- Table Footer with Stats -->
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="table-footer">
+            <padding>
+                <Insets top="12" right="15" bottom="12" left="15"/>
+            </padding>
+
+            <!-- Statistics Labels -->
+            <Label fx:id="totalLabel" text="Total: 0 inventaires" styleClass="table-stats">
+                <font><Font name="System Bold" size="12"/></font>
+            </Label>
+
+            <Label fx:id="filteredLabel" text="Affichés: 0" styleClass="table-stats">
+                <font><Font size="11"/></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="statusLabel" text="Chargement..." styleClass="table-status">
+                <font><Font size="11"/></font>
+            </Label>
+        </HBox>
+    </VBox>
+</VBox>

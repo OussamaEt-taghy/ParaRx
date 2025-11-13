@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="oussama.pararx.controllers.UserDialogController"
+      spacing="20"
+      styleClass="dialog-container"
+      prefWidth="550"
+      prefHeight="600">
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="dialog-header">
+        <StackPane styleClass="dialog-icon-container">
+            <FontIcon fx:id="dialogIcon" iconLiteral="mdi2a-account-plus" iconSize="28" iconColor="#0077B6"/>
+        </StackPane>
+        <VBox spacing="3" HBox.hgrow="ALWAYS">
+            <Label fx:id="dialogTitle" text="Nouvel Utilisateur" styleClass="dialog-title">
+                <font><Font name="System Bold" size="20"/></font>
+            </Label>
+            <Label fx:id="dialogSubtitle" text="Remplissez les informations ci-dessous" styleClass="dialog-subtitle">
+                <font><Font size="12"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <Separator styleClass="dialog-separator"/>
+
+    <!-- ScrollPane pour la responsivité -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" styleClass="dialog-scroll">
+        <content>
+            <!-- Form -->
+            <VBox spacing="18" styleClass="dialog-form">
+                <!-- GridPane pour 2 inputs par ligne -->
+                <GridPane hgap="20" vgap="18">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" prefWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- Ligne 1: Nom d'utilisateur + Rôle -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="2">
+                        <Label text="Nom d'utilisateur *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <TextField fx:id="usernameField"
+                                   promptText="Ex: jdupont"
+                                   styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                            <tooltip>
+                                <Tooltip text="Le nom d'utilisateur doit être unique"/>
+                            </tooltip>
+                        </TextField>
+                    </VBox>
+
+                    <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.columnSpan="2">
+                        <Label text="Rôle *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <ComboBox fx:id="roleComboBox"
+                                  promptText="Sélectionner un rôle"
+                                  styleClass="dialog-field"
+                                  maxWidth="Infinity">
+                            <tooltip>
+                                <Tooltip text="ADMIN: Accès complet | SELLER: Accès caisse uniquement"/>
+                            </tooltip>
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Ligne 2: Prénom + Nom -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Prénom *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <TextField fx:id="firstNameField"
+                                   promptText="Ex: Jean"
+                                   styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                        </TextField>
+                    </VBox>
+
+                    <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Nom *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <TextField fx:id="lastNameField"
+                                   promptText="Ex: Dupont"
+                                   styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                        </TextField>
+                    </VBox>
+
+                    <!-- Ligne 3: Téléphone + État -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="Téléphone (optionnel)" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <TextField fx:id="phoneField"
+                                   promptText="Ex: +212 6 12 34 56 78"
+                                   styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                        </TextField>
+                    </VBox>
+
+                    <VBox spacing="8" GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="État" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <CheckBox fx:id="activeCheckBox" text="Utilisateur actif" selected="true" styleClass="dialog-field">
+                            <font><Font size="13"/></font>
+                        </CheckBox>
+                    </VBox>
+
+                    <!-- Ligne 4: Mot de passe (visible uniquement en mode création) -->
+                    <VBox fx:id="passwordBox" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="4">
+                        <Label text="Mot de passe *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <StackPane>
+                            <PasswordField fx:id="passwordField"
+                                           promptText="Minimum 8 caractères"
+                                           styleClass="dialog-field">
+                                <font><Font size="13"/></font>
+                                <tooltip>
+                                    <Tooltip text="Le mot de passe doit contenir au moins 8 caractères"/>
+                                </tooltip>
+                            </PasswordField>
+                            <TextField fx:id="passwordVisibleField"
+                                       promptText="Minimum 8 caractères"
+                                       styleClass="dialog-field"
+                                       visible="false"
+                                       managed="false">
+                                <font><Font size="13"/></font>
+                            </TextField>
+                            <Button fx:id="togglePasswordButton"
+                                    styleClass="toggle-password-button"
+                                    StackPane.alignment="CENTER_RIGHT">
+                                <graphic>
+                                    <FontIcon fx:id="togglePasswordIcon" iconLiteral="mdi2e-eye-off" iconSize="18" iconColor="#6B7280"/>
+                                </graphic>
+                            </Button>
+                        </StackPane>
+                    </VBox>
+
+                    <!-- Ligne 5: Confirmation mot de passe (visible uniquement en mode création) -->
+                    <VBox fx:id="confirmPasswordBox" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="4">
+                        <Label text="Confirmer le mot de passe *" styleClass="field-label">
+                            <font><Font name="System Bold" size="13"/></font>
+                        </Label>
+                        <StackPane>
+                            <PasswordField fx:id="confirmPasswordField"
+                                           promptText="Re-saisir le mot de passe"
+                                           styleClass="dialog-field">
+                                <font><Font size="13"/></font>
+                            </PasswordField>
+                            <TextField fx:id="confirmPasswordVisibleField"
+                                       promptText="Re-saisir le mot de passe"
+                                       styleClass="dialog-field"
+                                       visible="false"
+                                       managed="false">
+                                <font><Font size="13"/></font>
+                            </TextField>
+                            <Button fx:id="toggleConfirmPasswordButton"
+                                    styleClass="toggle-password-button"
+                                    StackPane.alignment="CENTER_RIGHT">
+                                <graphic>
+                                    <FontIcon fx:id="toggleConfirmPasswordIcon" iconLiteral="mdi2e-eye-off" iconSize="18" iconColor="#6B7280"/>
+                                </graphic>
+                            </Button>
+                        </StackPane>
+                    </VBox>
+                </GridPane>
+
+                <!-- Info pour modification -->
+                <HBox fx:id="editModeInfo" spacing="10" alignment="CENTER_LEFT" styleClass="info-message" visible="false" managed="false">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <FontIcon iconLiteral="mdi2i-information" iconSize="18" iconColor="#3B82F6"/>
+                    <Label text="Pour modifier le mot de passe, utilisez la fonction 'Réinitialiser le mot de passe' dans le menu Actions"
+                           wrapText="true" styleClass="info-message-text" HBox.hgrow="ALWAYS">
+                        <font><Font size="11"/></font>
+                    </Label>
+                </HBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+    <!-- Error Message -->
+    <HBox fx:id="errorContainer" spacing="10" alignment="CENTER_LEFT" styleClass="error-container" managed="false" visible="false">
+        <FontIcon iconLiteral="mdi2a-alert-circle" iconSize="18" iconColor="#D62828"/>
+        <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" HBox.hgrow="ALWAYS">
+            <font><Font size="12"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Buttons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+        <Button fx:id="cancelButton" text="Annuler" styleClass="btn-cancel" cancelButton="true">
+            <font><Font size="13"/></font>
+        </Button>
+        <Button fx:id="saveButton" styleClass="btn-save" defaultButton="true">
+            <graphic>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="mdi2c-check" iconSize="16" iconColor="#FFFFFF"/>
+                    <Label text="Enregistrer" styleClass="btn-text">
+                        <font><Font name="System Bold" size="13"/></font>
+                    </Label>
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>

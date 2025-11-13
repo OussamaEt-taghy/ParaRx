@@ -1,0 +1,333 @@
+
+/* === ROOT === */
+.root {
+    -fx-background-color: #F8F9FA;
+}
+
+/* LEFT PANEL - Healthcare Green/Teal Theme */
+.left-panel {
+    -fx-background-color:
+        linear-gradient(to right, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.08)),
+        linear-gradient(from 0% 0% to 100% 100%, #dde5e4 0%, #cefde2 50%, #c4d2da 100%);
+    -fx-pref-width: 420;
+    -fx-alignment: center;
+    -fx-padding: 50 30;
+    /* Ombre douce et professionnelle */
+    -fx-effect: dropshadow(gaussian, rgba(0, 119, 182, 0.2), 35, 0, 10, 0);
+}
+
+/* Image/Logo */
+.left-panel .image-view {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 25, 0.3, 0, 8);
+    -fx-opacity: 0.97;
+    -fx-cursor: hand;
+}
+
+.left-panel .image-view:hover {
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 30, 0.4, 0, 10);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Welcome Text */
+.welcome-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.95);
+    -fx-padding: 28;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(18, 22, 33, 0.10), 24, 0.2, 0, 8);
+}
+
+/* App Title */
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 50px;
+    -fx-letter-spacing: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 3, 0, 0, 2);
+}
+
+/* Slogan (version unifiée) avec animation */
+.slogan-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.95);
+    -fx-font-weight: 600;
+    -fx-font-size: 28px;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-style: normal;
+    -fx-letter-spacing: 0.8px;
+    -fx-padding: 20 10 0 10;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 6, 0.3, 0, 3);
+}
+/* RIGHT PANEL - Clean Medical White */
+.right-panel {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 20, 0, -5, 0);
+}
+
+.small-logo {
+    -fx-text-fill: #00A896;
+    -fx-end-margin: -10px;
+}
+
+.title {
+    -fx-text-fill: #1a202c;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-text-fill: #718096;
+}
+
+/* ========== FORM INPUTS (version améliorée) ========== */
+
+/* Label du champ */
+.label {
+    -fx-text-fill: #2d3748;           /* Couleur plus sombre pour meilleure lisibilité */
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-letter-spacing: 0.3px;
+}
+
+/* Icône du champ */
+.field-icon {
+    -fx-text-fill: #00A896;
+}
+
+/* Champ de saisie */
+.input-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #1a202c;
+    -fx-prompt-text-fill: #a0aec0;
+    -fx-padding: 8 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-font-size: 14px;
+    -fx-cursor: text;
+}
+
+/* Separator (ligne sous le champ) */
+.separator {
+    -fx-background-color: #CBD5E0;
+    -fx-pref-height: 1.5;
+    -fx-opacity: 0.5;
+}
+
+/* Effet focus sur le champ */
+.input-field:focused {
+    -fx-text-fill: #111827;
+    -fx-prompt-text-fill: transparent;
+}
+/* Espacement général des champs */
+VBox > .label {
+    -fx-padding: 0 0 3 0;
+}
+/* ========== TOGGLE PASSWORD BUTTON ========== */
+.toggle-password-btn {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-padding: 5;
+    -fx-text-fill: #a0aec0;
+}
+
+.toggle-password-btn:hover {
+    -fx-text-fill: #00A896;
+}
+
+.toggle-password-btn:pressed {
+    -fx-text-fill: #028090;
+}
+
+/* ========== FORGOT PASSWORD LINK ========== */
+.forgot-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0077B6;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-underline: false;
+    -fx-padding: 0;
+    -fx-font-size: 14px;
+    -fx-translate-y: 10;
+}
+.forgot-link:hover {
+    -fx-text-fill: #00A896;
+    -fx-underline: true;
+}
+
+/* ========== LOGIN BUTTON ========== */
+
+/* État désactivé (gris) - champs vides */
+.login-btn:disabled {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #a0aec0;
+    -fx-cursor: default;
+    -fx-effect: none;
+    -fx-background-radius: 8;
+    -fx-padding: 10 0;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+/* État actif (gradient vert/teal médical) - champs remplis */
+.login-btn {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #00A896 0%, #028090 100%);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 12 0;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 168, 150, 0.35), 15, 0, 0, 5);
+}
+
+/* Effet hover */
+.login-btn:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #02C39A 0%, #00A896 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 168, 150, 0.5), 18, 0, 0, 6);
+    -fx-scale-x: 1.01;
+    -fx-scale-y: 1.01;
+}
+
+/* Effet pressed */
+.login-btn:pressed {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #028090 0%, #0077B6 100%);
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 168, 150, 0.25), 10, 0, 0, 3);
+}
+
+/* Classe pour bouton actif avec gradient */
+.button-primary {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #00A896 0%, #028090 100%);
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 168, 150, 0.35), 15, 0, 0, 5);
+}
+/* ========== STATUS MESSAGE ========== */
+.status {
+    -fx-font-size: 13px;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-font-weight: 500;
+    -fx-padding: 10 15;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-letter-spacing: 0.3px;
+}
+
+.status-info {
+    -fx-text-fill: #06639d;
+    -fx-background-color: transparent;
+    -fx-border-width: 1;
+}
+
+.status-success {
+    -fx-text-fill: #4cf56b;
+    -fx-background-color: transparent;
+    -fx-border-width: 1;
+}
+
+.status-warning {
+    -fx-text-fill: #dc640d;
+    -fx-background-color: transparent;
+    -fx-border-width: 1;
+}
+
+.status-error {
+    -fx-text-fill: #a10e0e;
+    -fx-background-color: transparent;
+    -fx-border-width: 1;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    -fx-padding: 12 18;
+
+}
+
+.time {
+    -fx-text-fill: #2d3748;
+    -fx-font-size: 14px;
+}
+
+.version {
+    -fx-text-fill: #2d3748;
+    -fx-font-size: 14px;
+}
+
+.copyright {
+    -fx-text-fill: #2d3748;
+    -fx-font-size: 14px;
+}
+
+/* ========== PROGRESS INDICATOR ========== */
+.progress-indicator {
+    -fx-progress-color: #00A896;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablets & Medium Screens (800px - 1024px) */
+.left-panel {
+    -fx-pref-width: 350;
+}
+
+/* Small Screens & Mobile (< 800px) */
+@media (max-width: 800px) {
+    .left-panel {
+        -fx-pref-width: 0;
+        -fx-min-width: 0;
+        -fx-max-width: 0;
+        -fx-opacity: 0;
+        -fx-managed: false;
+    }
+
+    .right-panel {
+        -fx-padding: 40 30;
+    }
+
+    .title {
+        -fx-font-size: 24px;
+    }
+
+    .small-logo {
+        -fx-font-size: 40px;
+    }
+
+    .footer {
+        -fx-font-size: 11px;
+    }
+}
+
+/* Extra Small Screens (< 600px) */
+@media (max-width: 600px) {
+    .right-panel {
+        -fx-padding: 30 20;
+    }
+
+    .title {
+        -fx-font-size: 22px;
+    }
+
+    .input-field {
+        -fx-font-size: 13px;
+    }
+
+    .login-btn {
+        -fx-padding: 12 0;
+        -fx-font-size: 14px;
+    }
+}
+
+/* Large Screens (> 1400px) */
+@media (min-width: 1400px) {
+    .left-panel {
+        -fx-pref-width: 450;
+    }
+
+    .app-title {
+        -fx-font-size: 52px;
+    }
+}
